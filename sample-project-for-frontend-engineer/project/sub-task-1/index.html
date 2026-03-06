@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Sample Test - Subtask 1</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <section class="filter-card">
+            <div class="filter-group">
+                <label>Creation Date</label>
+                <div class="date-row">
+                    <input type="date" id="startDate" placeholder="mm/dd/yyyy">
+                    <span class="separator">—</span>
+                    <input type="date" id="endDate" placeholder="mm/dd/yyyy">
+                </div>
+            </div>
+            <div class="button-group">
+                <button class="btn btn-purple" onclick="applyFilters()">APPLY</button>
+                <button class="btn btn-pink" onclick="resetFilters()">RESET</button>
+            </div>
+        </section>
+
+        <main class="list-card">
+            <table class="todo-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40px;"><input type="checkbox"></th>
+                        <th onclick="handleSort('title')">Name <span class="sort-icon">⌄</span></th>
+                        <th onclick="handleSort('creationDate')" class="text-right">Creation Date <span
+                                class="sort-icon">⌄</span></th>
+                        <th style="width: 40px;"></th>
+                    </tr>
+                </thead>
+                <tbody id="todo-body">
+                </tbody>
+            </table>
+        </main>
+
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <button class="btn btn-purple" onclick="saveDescription()">💾 SAVE</button>
+                <button class="btn btn-pink" onclick="closeSidebar()">✖ CLOSE</button>
+            </div>
+            <div class="sidebar-body">
+                <label>Description</label>
+                <textarea id="description-box"></textarea>
+            </div>
+        </aside>
+        <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

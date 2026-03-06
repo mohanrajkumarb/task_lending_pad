@@ -1,0 +1,54 @@
+<div class="container">
+    <section class="filter-card">
+        <div class="filter-group">
+            <label>Creation Date</label>
+            <div class="date-row">
+                <input type="date" [ngModel]="startDate()" (ngModelChange)="startDate.set($event)"
+                    placeholder="mm/dd/yyyy">
+                <span class="separator">—</span>
+                <input type="date" [ngModel]="endDate()" (ngModelChange)="endDate.set($event)" placeholder="mm/dd/yyyy">
+            </div>
+        </div>
+        <div class="button-group">
+            <button class="btn btn-purple" (click)="applyFilters()">APPLY</button>
+            <button class="btn btn-pink" (click)="resetFilters()">RESET</button>
+        </div>
+    </section>
+
+    <main class="list-card">
+        <table class="todo-table">
+            <thead>
+                <tr>
+                    <th style="width: 40px;"><input type="checkbox"></th>
+                    <th (click)="handleSort('title')">Name <span class="sort-icon">⌄</span></th>
+                    <th (click)="handleSort('creationDate')" class="text-right">Creation Date <span
+                            class="sort-icon">⌄</span></th>
+                    <th style="width: 40px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let todo of displayedTodos()">
+                    <td><input type="checkbox" [checked]="todo.completed"></td>
+                    <td>
+                        <span class="edit-btn" (click)="openSidebar(todo)">📝</span>
+                        <span [class.strikethrough]="todo.completed">{{ todo.title }}</span>
+                    </td>
+                    <td class="text-right">{{ todo.creationDate | date:'MM/dd/yyyy' }}</td>
+                    <td class="delete-btn">🗑️</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <aside class="sidebar" [class.active]="isSidebarOpen()">
+        <div class="sidebar-header">
+            <button class="btn btn-purple" (click)="save()">💾 SAVE</button>
+            <button class="btn btn-pink" (click)="isSidebarOpen.set(false)">✖ CLOSE</button>
+        </div>
+        <div class="sidebar-body" *ngIf="editingTodo()">
+            <label>Description</label>
+            <textarea [ngModel]="editingTodo()?.title" (ngModelChange)="updateTitle($event)"></textarea>
+        </div>
+    </aside>
+    <div class="overlay" [class.active]="isSidebarOpen()" (click)="isSidebarOpen.set(false)"></div>
+</div>
